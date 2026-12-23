@@ -17,3 +17,7 @@ more/
 *.png
 /gp_*.pdf
 /example_rms.npy
+
+/long_profiles/
+/long_results/
+/target_results/

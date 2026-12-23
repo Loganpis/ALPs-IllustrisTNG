@@ -69,3 +69,19 @@ The two arguments give the starting halo and stride. Run all 100 halos before ag
 ## Attribution
 
 The simulation is from the [IllustrisTNG Project](https://www.tng-project.org/). Follow the [data release citation guidance](https://www.tng-project.org/data/docs/background/) and credit the original simulation and data release papers when using these products. The comparison with a Gaussian model follows the question studied by [Carenza et al.](https://arxiv.org/abs/2208.04333).
+
+## Checks of the rare-event interpretation
+
+Run these commands in the repository root. They use the public tables, without credentials or raw profiles.
+
+```sh
+python check_claims.py
+python review_summary.py
+python residuals.py
+```
+
+- **Selection.** The 2,500 randomly sampled sightlines contain no events with x above 10 at the reference point. The two lowest couplings give the same rejection decisions for all 2,500 spectra. Some individual ranks differ. [tail_ids.csv](tail_ids.csv) lists all 147 events in the original field at 10 keV, 400 kpc and mass 10^-12 eV. The selection uses the weak conversion probability and the original mean of each halo. Only 52 of these 147 also cross the threshold in the flattened field.
+- **Spectral pairs.** We draw one non-tail sightline per event, without replacement within the same halo and equal-area ring. [spectral_pairs.csv](spectral_pairs.csv) compares the RMS of fractional flux residuals after fitting power laws separately on the 1–10 keV grid and on the 280 energies below 8 keV. [residual_summary.csv](residual_summary.csv) reports medians of the within-pair ratios, including a leave-one-halo-out range. Selected rays and matched comparison rays need not have the same magnetic power.
+- **Phase controls.** [tail_spectra.csv](tail_spectra.csv) holds the 147 selected rays and 147 matched rays tested against ordinary one-dimensional phase controls. [selected_spectra.csv](selected_spectra.csv) repeats the test on the 147 extreme rays and requires each control to exceed the same fixed halo threshold. Each ray has 125 accepted phases split into 20 reference, 100 calibration and five validation draws. The same field and selection apply at all couplings. [tail_rates.csv](tail_rates.csv) reports the rejection percentages and paired differences. All spectral intervals here resample the 16 contributing halos 5,000 times and condition on the chosen pairs and phase draws. These are noise-free comparisons and do not yield a limit on the coupling.
+- **Field controls.** [smoothing_differences.csv](smoothing_differences.csv) pairs the 10 and 20 kpc results. [path_calibration.csv](path_calibration.csv) uses the four-draw protocol at 400 and 800 kpc. At 800 kpc the 81 by 81 by 400 grid has the same spacing as at 400 kpc. The transverse positions, normalization and cross-fitting procedure are unchanged. Phases have different grids, and we pair halos across lengths. An infinite upper endpoint indicates an unbounded interval. Blank endpoints indicate an undefined bootstrap statistic (including 0/0) or a nonfinite comparison of lengths. At threshold 10, phase randomization without rescaling yields only one event per length in four draws. [path_differences.csv](path_differences.csv) compares direct fitted ratios. [matched_summary.csv](matched_summary.csv) reports six plasma crossing comparisons after matching by halo and ring. Intervals are pointwise.
+- **Reproduction from raw inputs.** After the raw input workflow above, run check_claims.py, longtest.py 0 1, tailtest.py 0 1 and review_summary.py in that order. Move spectral_pairs.csv aside before running residuals.py to recompute the pairs. The last two spectral scripts require the compiled propagation library. The long_profiles directory is a private intermediate cache, excluded from version control. The original science inputs, including the TNG cutouts, are unchanged.
