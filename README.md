@@ -1,5 +1,11 @@
 # Photon-to-ALP conversion in IllustrisTNG
 
+**The analysis of the paper is in [paper/](paper).** That folder holds the code, tables and figures of "Photon–Axion-like Particle Conversion in 100 Magnetohydrodynamically Simulated Galaxy Clusters" (Logan Peschieras and David Marsh). It covers 100 clusters from TNG300-1 and the same clusters in TNG300-2, with 4,000 sightlines for each of three viewing axes and two polarizations, covariance-matched and patchy Gaussian fields, and mock X-ray spectra. Start with [paper/README.md](paper/README.md).
+
+Everything outside `paper/` belongs to an earlier, separate analysis with a different setup. Its numbers are not the ones in the paper. The rest of this page describes that earlier analysis.
+
+# Earlier analysis: 10,000 sightlines along one axis
+
 Analysis and derived tables for 100 galaxy clusters from TNG300-1, snapshot 99, friends-of-friends groups 0 through 99. The center is the group catalog position. Each aperture has radius 200 kpc and contains 10,000 lines of sight parallel to the z axis. The reference analysis uses a 400 kpc path, both photon polarizations, the plasma phase and a radially flattened magnetic field. The electron density retains its original profile.
 
 ## Start here
