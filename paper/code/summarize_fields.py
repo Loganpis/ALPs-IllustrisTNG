@@ -39,7 +39,7 @@ for p,pn in enumerate(('plasma','constant')):
 w=BW[:,ids]
 for n,a in (('1',a1),('2',a2)): V=np.array([x['V'] for x in a]).mean(1); d=V[:,0]-V[:,1]-k0['V']; b=(w@d)/w.sum(1,keepdims=True); o['V'+n]=L(b[0]); o[f'V{n}ci']=q(b[1:])
 out['tng2']=o; VE=np.r_[np.arange(0,60,10.),np.arange(60,301,20.)]; out['r']=L(.5*(VE[1:]+VE[:-1]))
-D=json.load(open(f'{W}/halo_diagnostics.json')); g_=lambda k:np.array([x[k] for x in D],float); R2=g_('r200'); M=np.log10(100*(67.74e-3)**2/4.30091e-6*R2**3); PR={'mass':M,'offset':g_('com')/R2,'core':g_('ne_core')}; out['trend']={}; use=[2,3,4,5,8,9,10,11]
+D=json.load(open(f'{W}/halo_diagnostics.json')); g_=lambda k:np.array([x[k] for x in D],float); R2=g_('r200'); M=np.log10(100*(67.74e-3)**2/4.30091e-6*R2**3); PR={'mass':M,'offset':g_('com')/R2,'core':g_('ne_core')}; out['trend']={}; use=[1,2,3,4,5,7,8,9,10,11]
 for c in ('main','scaled'):
     ids,g=load('gf',c); ids=np.array(ids); k0=cal(c)
     for nm,v in PR.items():
