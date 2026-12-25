@@ -1,6 +1,5 @@
-numpy==1.26.4
-scipy==1.13.1
-pandas==2.2.2
-h5py==3.11.0
-matplotlib==3.8.4
-requests==2.32.2
+# Versions used for the paper (Python 3.10)
+numpy==2.2.6
+scipy==1.15.3
+h5py==3.16.0
+# Only for alpro_check.py: pandas and ALPro (https://github.com/jhmatthews/alpro)
