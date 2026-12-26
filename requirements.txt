@@ -2,4 +2,4 @@
 numpy==2.2.6
 scipy==1.15.3
 h5py==3.16.0
-# Only for alpro_check.py: pandas and ALPro (https://github.com/jhmatthews/alpro)
+# Only for alpro_check.py and alpro_random.py: pandas and ALPro (https://github.com/jhmatthews/alpro)

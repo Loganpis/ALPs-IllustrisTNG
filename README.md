@@ -46,7 +46,7 @@ Brackets are 95% intervals from resampling the clusters.
 | Mock spectra (Fig. 6) | `spectra3.py`, `summarize_spectra3.py` | `spectra_unpolarized.json`, `spectra_weak_mixing_check.csv` |
 | Poisson check of the detection probability | `reduce_profiles.py`, `noisy_spectra.py`, `closure_noisy.py`, `summarize_noisy.py` | printed |
 | Sampling along the path at 2, 1 and 0.5 kpc, and the formula for a finite path (Apps. A.3 and A.5) | `numerical_checks.py` | `numerical_checks.json` |
-| ALPro on 1,080 randomly drawn pairs (App. A.2, column `integrated_relative_error`) | made with an earlier version of the code | `alpro_random.csv` |
+| ALPro on 1,080 randomly drawn pairs (App. A.2) | `alpro_random.py`, sightlines from `tests9.py` | `alpro_random.csv` |
 | ALPro on the most extreme sightlines | `alpro_check.py` | `alpro_extreme.csv` |
 
 ## Redraw the figures

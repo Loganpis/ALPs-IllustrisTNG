@@ -65,7 +65,7 @@ def trends():
         for c,col,mk,nm in (('main','figblue','*','200 kpc'),('scaled','figorange','square*',r'$0.15R_{200{\rm c}}$')):
             for t,op in (('10',''),('5',OPEN)): y=np.array(D[c+'_'+k][t]); L+=[pts(D[c+'_'+k]['med'],y[:,0],[y[:,1],y[:,2]],col,mk,op)]+([leg(nm+f', $x>{t}$')] if i==0 else [])
     L+=[r'\nextgroupplot['+EA.replace('{1,2,3,5,7,10}','{1,2,3,5,10}')+'legend to name=lgtb,legend columns=4,legend style={/tikz/every even column/.append style={column sep=2mm}}]',one(.85,11.8),shade(.85,1.4,4.5)]
-    for k,c,mk,nm in (('1','figblue','*','TNG300-1'),('2','figred','triangle*','TNG300-2')):
+    for k,c,mk,nm in (('1','figteal','diamond*','TNG300-1'),('2','figred','triangle*','TNG300-2')):
         for t,op in (('10',''),('5',OPEN)): L+=[pts(EK,*get(X['plasma_'+t]['C'+k],0,6),c,mk,op),leg(nm+f', $x>{t}$')]
     return L+close(r'\node at ($(group c2r1.south east)+(2mm,-14mm)$) {\pgfplotslegendfromname{lgtr}};',r'\node at ($(group c2r1.south east)+(2mm,-19mm)$) {\pgfplotslegendfromname{lgtb}};')
 def spectra():
@@ -77,7 +77,7 @@ def spectra():
     return L+close()
 HEAD=r'''\documentclass[a4paper,11pt]{article}\usepackage[textwidth=151mm]{geometry}\usepackage{amsmath,amssymb,pgfplots}\usepgfplotslibrary{groupplots}\usetikzlibrary{calc,arrows.meta}\pgfplotsset{compat=1.17}
 \usepackage[active,tightpage]{preview}\setlength\PreviewBorder{1pt}
-\definecolor{figblue}{HTML}{0B5F94}\definecolor{figorange}{HTML}{C45A00}\definecolor{figred}{HTML}{B3263A}\definecolor{figgray}{HTML}{6B6B6B}
+\definecolor{figblue}{HTML}{0B5F94}\definecolor{figorange}{HTML}{C45A00}\definecolor{figred}{HTML}{B3263A}\definecolor{figteal}{HTML}{1B7F79}\definecolor{figgray}{HTML}{6B6B6B}
 \pgfplotsset{every axis/.append style={tick align=outside,tick pos=left,tick label style={font=\scriptsize},label style={font=\small},title style={font=\small,yshift=-1.5mm},every axis plot/.append style={line width=0.9pt},legend style={draw=none,fill=none,font=\scriptsize},legend cell align=left},
 ref/.style={black!60,densely dotted,line width=0.6pt,forget plot},eb/.style={mark size=1.6pt,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.6pt,solid},error mark options={mark size=1.2pt}}}
 \begin{document}'''
