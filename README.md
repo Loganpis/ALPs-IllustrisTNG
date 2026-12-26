@@ -103,6 +103,10 @@ pdftoppm -r 400 -png figures.pdf fig
 
 The simulation cutouts are public but not copied here. The sightline profiles that `alpro_check.py` reads are cut from them and are not included either, but its result is in `alpro_extreme.csv`.
 
+## AI disclosure
+
+Most of the code in `paper/code` was written and run with the AI assistant Claude (model Opus 5.6, Anthropic), starting from the authors' own notebooks and following their instructions. The figures were produced in the same way from the computed data. The paper describes this in its Acknowledgments, and the checks of the calculations in its appendices.
+
 ## License and credit
 
 The code is under the [MIT license](LICENSE). The tables and figures are under [CC BY 4.0](LICENSE-DATA.md). Please cite the paper when you use them.
