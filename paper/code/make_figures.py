@@ -63,11 +63,11 @@ def trends():
     for i,(k,xl,a,b,o) in enumerate((('mass',r'$\log_{10}(M_{200{\rm c}}/M_\odot)$',14.2,14.75,'xtick={14.3,14.5,14.7}'),('offset',r'Gas offset$/R_{200{\rm c}}$',.02,1.6,'xmode=log,xtick={0.03,0.1,0.3,1},xticklabels={0.03,0.1,0.3,1}'),('core',r'Core $n_e$ [cm$^{-3}$]',.0015,.018,'xmode=log,xtick={0.002,0.005,0.01},xticklabels={0.002,0.005,0.01}'))):
         L+=[rf'\nextgroupplot[xmin={a},xmax={b},{o},minor tick style={{draw=none}},xlabel={{{xl}}}'+(r',ylabel={Excess $\mathcal{C}$}' if i==0 else '')+(',legend to name=lgtr,legend columns=4,legend style={/tikz/every even column/.append style={column sep=2mm}}' if i==0 else '')+']',one(a,b)]
         for c,col,mk,nm in (('main','figblue','*','200 kpc'),('scaled','figorange','square*',r'$0.15R_{200{\rm c}}$')):
-            for t,op in (('10',''),('5',OPEN)): y=np.array(D[c+'_'+k][t]); L+=[pts(D[c+'_'+k]['med'],y[:,0],[y[:,1],y[:,2]],col,mk,op)]+([leg(nm+f', $x>{t}$')] if i==0 else [])
+            for t,op in (('10',''),('5',OPEN)): y=np.array(D[c+'_'+k][t]); L+=[pts(D[c+'_'+k]['med'],y[:,0],[y[:,1],y[:,2]],col,mk,op+('' if t=='10' else 'forget plot,'))]+([leg(nm)] if i==0 and t=='10' else [])
     L+=[r'\nextgroupplot['+EA.replace('{1,2,3,5,7,10}','{1,2,3,5,10}')+'legend to name=lgtb,legend columns=4,legend style={/tikz/every even column/.append style={column sep=2mm}}]',one(.85,11.8),shade(.85,1.4,4.5)]
     for k,c,mk,nm in (('1','figteal','diamond*','TNG300-1'),('2','figred','triangle*','TNG300-2')):
-        for t,op in (('10',''),('5',OPEN)): L+=[pts(EK,*get(X['plasma_'+t]['C'+k],0,6),c,mk,op),leg(nm+f', $x>{t}$')]
-    return L+close(r'\node at ($(group c2r1.south east)+(2mm,-14mm)$) {\pgfplotslegendfromname{lgtr}};',r'\node at ($(group c2r1.south east)+(2mm,-19mm)$) {\pgfplotslegendfromname{lgtb}};')
+        for t,op in (('10',''),('5',OPEN)): L+=[pts(EK,*get(X['plasma_'+t]['C'+k],0,6),c,mk,op+('' if t=='10' else 'forget plot,'))]+([leg(nm)] if t=='10' else [])
+    return L+close(r'\node at ($(group c2r1.south)+(0,-14mm)$) {\pgfplotslegendfromname{lgtr}};',r'\node at ($(group c4r1.south)+(-2mm,-14mm)$) {\pgfplotslegendfromname{lgtb}};')
 def spectra():
     L=axes('2 by 1','horizontal sep=19mm',.505,.4)+[r'\nextgroupplot[xmode=log,xmin=1e-13,xmax=3e-12,ymin=0,ymax=100,xlabel={$g_{a\gamma}$ [GeV$^{-1}$]},ylabel={Detected sightlines [\%]},legend pos=north west]']; C=(('1e+07','figred',r'$10^{7}$ counts'),('1e+06','figblue',r'$10^{6}$ counts'),('100000','figorange',r'$10^{5}$ counts'))
     for N,c,nm in C: g=S[N]['g']; L+=[line(g,S[N]['tng'],c),leg(nm),line(g,S[N]['gauss'],c+',dashed,forget plot')]
