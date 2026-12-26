@@ -9,7 +9,8 @@ The paper asks whether Gaussian random fields describe photon–ALP conversion i
 | Sightlines above ten times the cluster mean, relative to Gaussian fields (one polarization, average over 2 to 10 keV) | 2.7 [2.5, 3.1] times as common |
 | Sightlines above five times the mean, unpolarized light, original field | 1.8 [1.7, 1.9] times as common |
 | Same excess above ten times the mean at lower resolution (TNG300-2) | 2.3 [2.0, 2.6] |
-| Higher coupling needed to detect the signal on half of the sightlines in mock X-ray spectra | 2% [1.5, 2.8] |
+| Higher coupling needed to detect the signal on half of the sightlines in mock X-ray spectra | 2% [1.5, 2.8], or 4 to 5% with a pooled covariance |
+| The same for a Kolmogorov field with the parameters of the Coma cluster, relative to the simulated field | 24% [21, 28] |
 
 Brackets are 95% intervals from resampling the clusters.
 
@@ -28,6 +29,8 @@ Brackets are 95% intervals from resampling the clusters.
 - **Sightlines:** 4,000 in each cluster for each of three viewing axes and two polarizations, inside an aperture of 200 kpc. The path is 400 kpc in the main analysis, and 200 and 800 kpc in the checks.
 - **Gaussian fields:** they have the same mean, covariance and transverse correlation as the simulated field, and pass through the same simulated gas.
 - **Calibration:** the same procedure with a Gaussian field in place of the simulation measures the bias, which is divided out.
+- **Pooled covariance:** as a cross-check, Gaussian fields with one correlation matrix along the path for the whole cluster. They need no calibration for the tail, and the excess over them is larger (5.7 [5.1, 6.4] above ten times the mean).
+- **Kolmogorov fields:** wavelengths from 2 to 34 kpc, with the strength profile of the simulation or scaled with the square root of the gas density.
 - **Patchy Gaussian fields:** Gaussian fields multiplied by a random strength with the measured correlation. They test the origin of the excess and the procedure itself.
 - **Settings:** 1, 2, 3, 5, 7 and 10 keV for ALP masses of 1e-12 and 2e-12 eV. The averages use 2 to 10 keV and both masses.
 
@@ -38,9 +41,10 @@ Brackets are 95% intervals from resampling the clusters.
 | Main excess and its variants (Fig. 2, Table 2, appendix table) | `gaussian_fields.py`, calibration in `closure_fields.py` and `closure_cases.py`, collected by `summarize_fields.py` | `field_comparison.json`, `calibrated_excess.csv` |
 | TNG300-2 | `gaussian_fields_w.py`, `tests5.py` (own calibration), `strong.py` | `tests.json` |
 | Scrambled phases, gas of another position, patchy fields, unpolarized light (Table 1, Fig. 4) | `tests5.py`, `tests6.py`, collected by `summarize_tests.py` and `summarize_tests6.py` | `tests.json`, `tests_unpolarized.json` |
-| Cuts of strong and slowly varying fields (App. A.5, Table 5), unpolarized light in the original field, clusters that contribute | `tests7.py`, `summarize_tests7.py` | `tests_cuts.json` |
+| Cuts of strong and slowly varying fields (App. B.1, Table 6), unpolarized light in the original field, clusters that contribute | `tests7.py`, `summarize_tests7.py` | `tests_cuts.json` |
 | Controls for unpolarized light and at fixed strength, sampling at the nearest gas cell, statistics of the constant phase, test of the mock spectra with a known answer | `tests8.py`, `summarize_tests8.py` | `tests_controls.json` |
-| Table 1 with one set of Gaussian fields, patchy fields at fixed strength, pairing of the two polarizations (App. A.5), field strength and rotation measures (Discussion) | `tests9.py`, `tests9b.py`, `summarize_tests9.py` | `tests_patchy_controls.json` |
+| Table 1 with one set of Gaussian fields, patchy fields at fixed strength, pairing of the two polarizations (App. B.2), field strength and rotation measures (Discussion) | `tests9.py`, `tests9b.py`, `summarize_tests9.py` | `tests_patchy_controls.json` |
+| Kolmogorov fields, pooled covariance, ideal template search (Sec. 4.4, App. A.4, Table 5, App. C) | `tests10.py`, `tests10b.py`, `tests10c.py`, `tests10d.py`, `summarize_tests10.py` | `tests_kolmogorov_pooled.json` |
 | Resolution by energy, pooled normalization | `summarize_checks.py` | `checks.json` |
 | Strength maps (Fig. 3) | `field_maps.py` | `field_maps.json` |
 | Cluster properties (Fig. 5) | `summarize_fields.py` | `field_comparison.json`, `halo_diagnostics.json` |
@@ -85,10 +89,11 @@ pdftoppm -r 400 -png figures.pdf fig
    | `t7` | `tests7.py` |
    | `t8` | `tests8.py`, which reads the cutouts again |
    | `r9t` | `tests9.py`, `tests9b.py` |
+   | `k10` | `tests10.py`, `tests10b.py`, `tests10c.py`, `tests10d.py` |
    | `t9` | `numerical_checks.py` (its `collect` mode writes the table) |
    | `r3` | `reduce_projections.py` (input for `summarize_checks.py`) |
 
-   Run `summarize_fields.py` before `tests5.py`, `tests8.py` and `tests9.py`, and `summarize_tests.py` before `tests7.py`, because these tests read the measured strength correlation. The collecting scripts write `results_*.json`. In `paper/tables/`, `results_fields.json` is `field_comparison.json`, `results_tests.json` is `tests.json`, `results_tests6.json` is `tests_unpolarized.json`, `results_tests7.json` is `tests_cuts.json`, `results_tests8.json` is `tests_controls.json`, `results_tests9.json` is `tests_patchy_controls.json`, `results_checks.json` is `checks.json` and `results_spectra3.json` is `spectra_unpolarized.json`.
+   Run `summarize_fields.py` before `tests5.py`, `tests8.py`, `tests9.py` and `tests10.py`, and `summarize_tests.py` before `tests7.py`, because these tests read the measured strength correlation. The collecting scripts write `results_*.json`. In `paper/tables/`, `results_fields.json` is `field_comparison.json`, `results_tests.json` is `tests.json`, `results_tests6.json` is `tests_unpolarized.json`, `results_tests7.json` is `tests_cuts.json`, `results_tests8.json` is `tests_controls.json`, `results_tests9.json` is `tests_patchy_controls.json`, `results_tests10.json` is `tests_kolmogorov_pooled.json`, `results_checks.json` is `checks.json` and `results_spectra3.json` is `spectra_unpolarized.json`.
 
 ## Read the tables
 
@@ -99,6 +104,7 @@ pdftoppm -r 400 -png figures.pdf fig
 - `strength` and `shape` in `tests.json` split the excess with rescaled Gaussian fields. This split is biased, and the paper does not use it.
 - In `tests_cuts.json`, `p_` is one polarization and `u_` unpolarized light.
 - In `tests_patchy_controls.json`, `table1` holds the values of Table 1. `each` divides each polarization by its own field strength, and `known` is the true value for patchy fields. In `pairing_5`, `own` uses the two polarizations of the same sightline and `mix` pairs them from different sightlines.
+- In `tests_kolmogorov_pooled.json`, each entry holds a value and its 95% interval. `tng_over_kol0` and `tng_over_kol1` compare the simulation with Kolmogorov fields that have its strength profile or follow the gas density. `p` is one polarization, `u` unpolarized light, and the number is the threshold. `origin` holds Table 5, `partial` the test on 25 clusters, and `spectra_pooled` the mock spectra with the pooled covariance. `nu88` is the goodness-of-fit test and `nu1` the ideal template search. The `pooled` entries inside `nu88` and `nu1` are an earlier version with a less exact normalization, which the paper does not use.
 - In `numerical_checks.json`, `grid` compares the mean conversion power and the tail on grids of 2, 1 and 0.5 kpc, and `path` compares 16,384 drawn Gaussian profiles per cluster with the formula. `z_all_clusters` is their difference in standard errors, for thresholds 1, 3, 5 and 10.
 - In `tests_controls.json`, `fixed_total` divides unpolarized amplitudes by the total strength of the sightline and `fixed_each` divides each polarization by its own. These runs use their own Gaussian fields, so the TNG values differ slightly from the other tables. In `spectra_known_answer`, `true` is the known difference in percentage points, `raw` the result before the correction and `recovered` the result after it.
 
